@@ -6,6 +6,25 @@
 <title>Version history · ScoreStudio</title>
 <meta name="description" content="ScoreStudio release history">
 <link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b3c6b'/%3E%3Ctext x='32' y='47' font-size='40' text-anchor='middle' fill='%23ffffff'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<meta name="referrer-policy" content="strict-origin-when-cross-origin">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7fafd">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1720">
+<link rel="canonical" href="https://caiyc-xd.github.io/ss-privacy-dev/history-en.html">
+<link rel="alternate" hreflang="zh-CN" href="https://caiyc-xd.github.io/ss-privacy-dev/history.html">
+<link rel="alternate" hreflang="en" href="https://caiyc-xd.github.io/ss-privacy-dev/history-en.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="乐谱学伴儿 ScoreStudio">
+<meta property="og:title" content="Version history · ScoreStudio">
+<meta property="og:description" content="ScoreStudio release history">
+<meta property="og:url" content="https://caiyc-xd.github.io/ss-privacy-dev/history-en.html">
+<meta property="og:image" content="https://caiyc-xd.github.io/ss-privacy-dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="乐谱学伴儿 ScoreStudio">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <header class="site">
@@ -20,30 +39,76 @@
   </nav>
 </header>
 <main>
-<p class="muted">Jump to:<a href="#v1-1">1.1</a> · <a href="#v1-0">1.0</a></p>
+<p class="muted">Jump to:<a href="#v1-2">1.2</a> · <a href="#v1-1">1.1</a> · <a href="#v1-0">1.0</a></p>
 <h1>Version history</h1>
-<h2 id="v1-1">1.1 (first update · build 1)</h2>
+<h2 id="v1-2">1.2 (build 1 · upcoming)</h2>
+<h3>New features</h3>
 <ul>
-<li><strong>Playback</strong>: fixed &quot;pressing Resume after Pause started from the beginning again&quot;; resuming after switching scores no longer plays the previous score; the play cursor now runs on a <strong>single timeline</strong> and follows the notated position through rests and ties; tempo marks play and display in the score&#x27;s own units</li>
-<li><strong>Playback follow</strong>: on iPhone the score and cursor no longer jump up and down on the last line of a non-final page</li>
-<li><strong>Beams</strong>: beams no longer overlap noteheads, and a second beam no longer stops short of the stem; beam groups split at a 2-octave pitch span, so stems no longer cross</li>
-<li><strong>Line breaking and spacing</strong>: a measure that cannot fit on one system now <strong>breaks inside the measure</strong> and continues on the next line (dense measures are no longer squeezed together); horizontal positions follow a <strong>minimum-ink-clearance</strong> model, so noteheads no longer overlap; a measure that is only slightly over-wide is still compressed rather than given a line of its own</li>
-<li><strong>Clef and time-signature space</strong>: a mid-measure clef change or time signature now reserves space by its <strong>measured glyph width</strong> and no longer sits on the notes; the &quot;scrambled clefs&quot; regression on real scores is fixed</li>
-<li><strong>Mark placement</strong>: dynamics and crescendo/diminuendo wedges moved below the staff with full spans; octave marks sit outside the staff with their endpoints aligned; tempo glyphs and text share a baseline; Segno / Coda sit at the start of a measure and Fine / To Coda / D.C. / D.S. at its end; <strong>crescendo/diminuendo directions are no longer reversed</strong>; trills, mordents, turns and marcato (^) always sit above the staff</li>
-<li><strong>Wrong glyphs</strong>: after a full check against the official SMuFL name list, a batch of mis-drawn marks was fixed (Segno / D.S. / D.C. drew other marks, tempo marks showed the wrong note value, the pedal release mark, swapped staccato / tenuto icons, the arpeggio wiggle, the 15mb / 8va bass clefs, and more)</li>
-<li><strong>Mordents and ornaments</strong>: glyphs settled against reference engraving renders (<code>&lt;mordent&gt;</code> has the vertical stroke, <code>&lt;inverted-mordent&gt;</code> does not) and the details panel&#x27;s Chinese labels now match the glyph and the explanation; trill / turn / inverted-turn / upper- and lower-mordent terminology unified</li>
-<li><strong>Notation fixes</strong>: when a voice in a multi-voice measure is shorter than the time signature, the added rests no longer lose their dots; imported MusicXML without note-value tags infers the value from the actual duration (more accurate playback); <strong>every voice now fills its measure</strong> (no more &quot;total duration does not match the time signature&quot;); the long black line at the end of a score turned out to be a malformed multi-measure rest and is now drawn properly</li>
-<li><strong>MusicXML</strong>: exported files no longer violate the schema (86 issues cleared and verified against the official XSD); Roman-numeral chords and inversions (<code>&lt;function&gt;</code>, with super/subscript figures) are parsed, displayed and exported; hidden notes (<code>print-object=&quot;no&quot;</code>), <code>&lt;other-dynamics&gt;</code>, tuplet <code>&lt;normal-type&gt;</code> and open-string notation are handled; <strong>a crescendo that spans measures no longer loses its endpoint</strong>; a score exported by notation software 4.x is now part of the test corpus for modern syntax</li>
-<li><strong>Practice</strong>: four new exercise types — <strong>intervals, rhythm patterns, chord progressions and sight-singing</strong>; short arpeggios now respect octave and direction and use the inverted-position window pattern that graded syllabuses use (root position → first inversion → second inversion …), distinct from long arpeggios</li>
-<li><strong>Repeats practice score</strong>: redesigned into four single-theme scores (repeats &amp; endings / measure &amp; beat repeats / D.S. &amp; Coda / D.C. &amp; Fine), and a first-pass false jump at To Coda is fixed</li>
-<li><strong>Demo score</strong>: the bundled &quot;Demo March&quot; now carries staccato, accents, tenuto, slurs, ties, a mordent, a triplet, a crescendo and a fermata, so &quot;Note details → Music classroom&quot; has something to explain</li>
-<li><strong>Jianpu</strong>: a new numbered-notation view (<strong>experimental</strong>)</li>
-<li><strong>Score library</strong>: scores you have opened are collected automatically, with favourites, rename and delete; a new <strong>difficulty rating</strong> (computed fully on device)</li>
+<li><strong>Cross-staff arpeggios (highlight)</strong>: on instruments with two staves — piano, harp — an arpeggio shared by both hands is now drawn as <strong>one wavy line spanning both staves</strong> (it used to be two disconnected halves). Downward cross-staff arpeggios, two independent arpeggios on the same beat, and the &quot;do not roll&quot; bracket are fixed as well</li>
+<li><strong>Arpeggios roll by default — with adjustable speed</strong>: a cross-staff arpeggio now plays from the lowest note up to the highest, <strong>every note keeping its written duration</strong>; it can be switched off under Settings ▸ Arpeggio, and the speed comes in <strong>slow / medium / fast / custom</strong> tiers — custom takes a gap of 0.01–2.0 beats per note. An eight-note chord no longer collapses into &quot;four rolling + one chord&quot;, and the piano roll shows exactly what you hear</li>
+<li><strong>Key signature at a glance</strong>: a new &quot;Key C major&quot; line under the title; when the score changes key it also notes &quot;(N key changes)&quot;; generated practice scores now state their mode, so minor no longer shows up as &quot;C major / A minor (mode not specified)&quot;</li>
+<li><strong>Tempo-mark panel</strong>: when a score has several tempo marks, an entry appears next to the tempo row — it lists every mark (measure / part / BPM / base) and lets you drag each one, scale all by 50%–200%, set all to N BPM, or delete a mark</li>
+<li><strong>Cross-staff arpeggio example</strong>: a new built-in example, *Cross-Staff Arpeggio* — nine measures that go from &quot;one staff only&quot; to &quot;both staves as one line&quot;, ending with a piano + sustain-pedal Cmaj9 / Am9 / Fmaj7 / G7 progression; tap any note and read the walkthrough under Note details ▸ Music classroom</li>
+<li><strong>Music classroom</strong>: two new entries under Arpeggio / Glissando — &quot;Cross-staff arpeggio&quot; and &quot;Non-arpeggiate&quot;</li>
+</ul>
+<h3>Engraving</h3>
+<ul>
+<li>Arpeggio lines moved to the <strong>left</strong> of the noteheads (they used to sit on top of them and were nearly invisible on whole-note chords)</li>
+<li>Fixed &quot;only the first arpeggio is drawn when several measures in a line have arpeggios&quot;</li>
+<li><strong>Staff sizes above 100% now scale horizontal spacing too</strong> (previously only the glyphs grew, so noteheads collided with accidentals and with other notes of the same chord; layout at 100% is pixel-identical to 1.1)</li>
+<li>When a grace group at the start of a measure doesn&#x27;t fit, the shift now <strong>fades forward</strong>, so the last beat is no longer pushed past the barline</li>
+</ul>
+<h2 id="v1-1">1.1 (first update · build 1)</h2>
+<h3>New features</h3>
+<ul>
+<li><strong>Jianpu view (numbered notation, experimental)</strong>: switch any score to numbered notation with one tap — melody only by default, or chord-stacked; it shares the same score data as the staff view and switching never modifies your score</li>
+<li><strong>Coverage-score practice (experimental)</strong>: four single-theme scores that drill repeats and jumps — repeats &amp; endings / measure &amp; beat repeats / D.S. &amp; Coda / D.C. &amp; Fine; the first-pass false jump at To Coda is fixed</li>
+<li><strong>Score library</strong>: scores you open are collected automatically, with favourites, rename and delete</li>
+<li><strong>More practice</strong>: four new exercise types — intervals, rhythm patterns, chord progressions and sight-singing; short arpeggios now respect octave and direction and use the inverted-position window pattern that graded syllabuses use (root position → first inversion → second inversion …)</li>
 <li><strong>Settings</strong>: page-turn options (swipe / Bluetooth pedal or keyboard / half page), a Pencil annotation layer, Bluetooth MIDI output, links and acknowledgements; the About row now shows the version and build number</li>
 <li><strong>Shortcuts</strong>: open your most recent score with Shortcuts or Siri (no longer Chinese-only on English devices)</li>
 <li><strong>Safer edits</strong>: transposing and brace changes now ask for confirmation</li>
-<li><strong>Size and performance</strong>: the sound bank is now a compressed <code>.sf3</code> (about 13.9 MB, decoded on device on first launch) and the download is much smaller; changing playback settings no longer re-lays out the whole score, and concert pitch and the piano roll are cached so following the cursor costs less battery</li>
-<li><strong>Terminology</strong>: aligned with standard notation wording (&quot;chord symbol&quot; and friends); &quot;coverage score&quot; replaces the old name; missing English copy added</li>
+</ul>
+<h3>Playback</h3>
+<ul>
+<li>Fixed &quot;pressing Resume after Pause started from the beginning again&quot;; resuming after switching scores no longer plays the previous score</li>
+<li>The play cursor now runs on a <strong>single timeline</strong> and follows the notated position through rests and ties</li>
+<li>Tempo marks play and display in the score&#x27;s own units</li>
+<li>On iPhone the score and cursor no longer jump up and down on the last line of a non-final page</li>
+</ul>
+<h3>Engraving and marks</h3>
+<ul>
+<li><strong>Beams</strong>: no longer overlap noteheads, and a second beam no longer stops short of the stem; beam groups split at a 2-octave pitch span, so stems no longer cross</li>
+<li><strong>Line breaking and spacing</strong>: a measure that cannot fit on one system now breaks inside the measure and continues on the next line (dense measures are no longer squeezed together); noteheads follow a minimum-ink-clearance spacing and no longer overlap; a measure that is only slightly over-wide is still compressed rather than given a line of its own</li>
+<li><strong>Clef and time-signature space</strong>: a mid-measure clef change or time signature now reserves the space it actually needs and no longer sits on the notes; the &quot;scrambled clefs&quot; regression on real scores is fixed</li>
+<li><strong>Mark placement</strong>: dynamics and crescendo/diminuendo wedges moved below the staff with full spans; octave marks sit outside the staff with their endpoints aligned; tempo glyphs and text share a baseline; Segno / Coda sit at the start of a measure and Fine / To Coda / D.C. / D.S. at its end; <strong>crescendo/diminuendo directions are no longer reversed</strong>; trills, mordents, turns and marcato (^) always sit above the staff</li>
+<li><strong>Mis-drawn marks</strong>: a batch fixed (Segno / D.S. / D.C. drew other marks, tempo marks showed the wrong note value, the pedal release mark, swapped staccato / tenuto icons, the arpeggio wiggle, the 15mb / 8va bass clefs, and more)</li>
+<li><strong>Mordents and ornaments</strong>: glyphs corrected and unified; the details panel&#x27;s Chinese labels now match the glyph and the explanation; trill / turn / inverted-turn / upper- and lower-mordent terminology unified</li>
+</ul>
+<h3>Notation and MusicXML</h3>
+<ul>
+<li>When a voice in a multi-voice measure is shorter than the time signature, the added rests no longer lose their dots</li>
+<li>Imported MusicXML without note-value tags infers the value from the actual duration (more accurate playback)</li>
+<li><strong>Every voice now fills its measure</strong> (no more &quot;total duration does not match the time signature&quot;)</li>
+<li>The long black line at the end of a score turned out to be a malformed multi-measure rest and is now drawn properly</li>
+<li>Exported MusicXML no longer violates the schema (86 issues previously, all fixed)</li>
+<li><strong>Roman-numeral chords and inversions</strong> (with super/subscript figures) are parsed, displayed and exported</li>
+<li>Hidden notes, other-dynamics, tuplet ratios and open-string notation are handled; a crescendo that spans measures no longer loses its endpoint</li>
+<li>Better compatibility with scores exported by newer notation software</li>
+</ul>
+<h3>Demo score</h3>
+<ul>
+<li>The bundled &quot;Demo March&quot; now carries staccato, accents, tenuto, slurs, ties, a mordent, a triplet, a crescendo and a fermata, so &quot;Note details → Music classroom&quot; has something to explain</li>
+</ul>
+<h3>Size and performance</h3>
+<ul>
+<li>The sound bank is now a compressed <code>.sf3</code> (about 13.9 MB, decoded on device on first launch) and the download is much smaller</li>
+<li>Changing playback settings no longer re-lays out the whole score; concert pitch and the piano roll are cached so following the cursor costs less battery</li>
+</ul>
+<h3>Terminology and copy</h3>
+<ul>
+<li>Aligned with standard notation wording (&quot;chord symbol&quot; and friends); &quot;coverage score&quot; replaces the old name; missing English copy added</li>
+<li><strong>Voluntary donations</strong>: the support page (reachable from Settings → links) lists the developer&#x27;s email — entirely optional; no payment of any kind in the app</li>
 <li>Jianpu and the coverage score are labelled <strong>experimental</strong></li>
 </ul>
 <h2 id="v1-0">1.0 (production version · build 8)</h2>
